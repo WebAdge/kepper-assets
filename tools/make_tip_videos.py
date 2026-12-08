@@ -1,6 +1,6 @@
 """Kepper branded tip videos: 1080x1920, 30 fps, ~20 s, silent (add a sound in TikTok/YouTube).
 Same visual system as make_social_graphics.py (cream / dark / taupe variants, official logo).
-Usage: python3 make_tip_videos.py OUTDIR [--frames]   (--frames writes preview stills only)"""
+Usage: python3 make_tip_videos.py OUTDIR [content.json] [--frames]   (--frames writes preview stills only)"""
 import os, sys, subprocess, math
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -173,7 +173,14 @@ if __name__ == "__main__":
     out = sys.argv[1]; os.makedirs(out, exist_ok=True)
     stills = "--frames" in sys.argv
     only = [a for a in sys.argv[2:] if not a.startswith("--")]
-    for v in VIDEOS:
+    vids = VIDEOS
+    cj = [a for a in only if a.endswith(".json")]
+    if cj:
+        import json
+        vids = [(x["file"], x["variant"], x["label"], x["hook"], [tuple(s) for s in x["steps"]], x["outro"])
+                for x in json.load(open(cj[0]))["videos"]]
+        only = [a for a in only if not a.endswith(".json")]
+    for v in vids:
         if only and v[0] not in only: continue
         render(out, *v, stills=stills)
         print("done", v[0], flush=True)

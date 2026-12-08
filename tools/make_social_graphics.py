@@ -1,5 +1,6 @@
 """Kepper social graphics v2 — based on the 'Monday Reset' reference design.
 Three variants: cream (reference), dark, taupe. 1080x1350 (4:5)."""
+import utils.session
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import os, sys
 
@@ -135,8 +136,15 @@ POSTS = [
 ]
 
 if __name__ == "__main__":
+    # Usage: python3 make_social_graphics.py OUTDIR [content.json]
+    import json
     outdir = sys.argv[1]
     os.makedirs(outdir, exist_ok=True)
-    for name, *args in POSTS:
-        render(os.path.join(outdir, f"{name}.png"), *args)
+    if len(sys.argv) > 2:
+        for p in json.load(open(sys.argv[2]))["graphics"]:
+            render(os.path.join(outdir, f"{p['file']}.png"), p["variant"], p["label"], p["h1"], p["h2"],
+                   p["sub"], p["card_label"], p["items"], p.get("marker", "check"))
+    else:
+        for name, *args in POSTS:
+            render(os.path.join(outdir, f"{name}.png"), *args)
     print("ok")

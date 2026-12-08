@@ -1,0 +1,204 @@
+{
+  "week_start": "2026-12-08",
+  "graphics": [
+    {
+      "file": "2026-12-08-am-money-made-simple",
+      "variant": "cream",
+      "label": "SIMPLIFICATION",
+      "h1": "Money,",
+      "h2": "made simple.",
+      "sub": "Bills, spending and budgets in one app.",
+      "card_label": "WITH KEPPER YOU CAN",
+      "items": [
+        "Pay every bill in seconds",
+        "Track spending by category",
+        "Plan your budget with ease"
+      ]
+    },
+    {
+      "file": "2026-12-08-pm-every-naira",
+      "variant": "dark",
+      "label": "DECEMBER TIP",
+      "h1": "Know where",
+      "h2": "every naira goes.",
+      "sub": "December money moves fast. Watch it.",
+      "card_label": "KEPPER SORTS YOUR WALLET BY",
+      "items": [
+        "Category",
+        "Income",
+        "Expense"
+      ]
+    },
+    {
+      "file": "2026-12-09-am-bill-payments",
+      "variant": "taupe",
+      "label": "BILL PAYMENTS",
+      "h1": "Pay it all.",
+      "h2": "In seconds.",
+      "sub": "Every bill, from one wallet.",
+      "card_label": "PAY FOR",
+      "items": [
+        "Airtime & data",
+        "Electricity",
+        "TV subscriptions"
+      ]
+    },
+    {
+      "file": "2026-12-09-pm-bill-split",
+      "variant": "cream",
+      "label": "BILL SPLIT",
+      "h1": "Who owes who?",
+      "h2": "Sorted.",
+      "sub": "Split group bills fairly. No chasing.",
+      "card_label": "PERFECT FOR",
+      "items": [
+        "Group dinners",
+        "December trips",
+        "Owambe & hangouts"
+      ]
+    },
+    {
+      "file": "2026-12-10-am-budget-rule",
+      "variant": "dark",
+      "label": "BUDGET RULE",
+      "h1": "Cap first.",
+      "h2": "Spend second.",
+      "sub": "Set your December cap before the 15th.",
+      "card_label": "3 STEPS",
+      "items": [
+        "Check what's coming in",
+        "Set aside bills & savings",
+        "What's left is your cap"
+      ]
+    },
+    {
+      "file": "2026-12-10-pm-biggest-expense",
+      "variant": "taupe",
+      "label": "LET'S TALK",
+      "h1": "Your biggest",
+      "h2": "December expense?",
+      "sub": "Tell us in the comments.",
+      "card_label": "IS IT...",
+      "items": [
+        "Events & owambe",
+        "Travel",
+        "Gifts & food"
+      ],
+      "marker": "letters"
+    },
+    {
+      "file": "2026-12-11-am-at-a-glance",
+      "variant": "cream",
+      "label": "AT A GLANCE",
+      "h1": "Your finances.",
+      "h2": "One snapshot.",
+      "sub": "No clutter. Just clarity.",
+      "card_label": "SEE INSTANTLY",
+      "items": [
+        "What came in",
+        "Where it went",
+        "How your budget is doing"
+      ]
+    },
+    {
+      "file": "2026-12-11-pm-kepper-suite",
+      "variant": "dark",
+      "label": "KEPPER SUITE  ·  COMING SOON",
+      "h1": "Run the business.",
+      "h2": "Know the profit.",
+      "sub": "Built for Nigerian businesses.",
+      "card_label": "INCLUDES",
+      "items": [
+        "Invoicing",
+        "Profit tracking, tax included",
+        "POS & budgets"
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "file": "2026-12-08-tip-december-budget",
+      "variant": "cream",
+      "label": "MONEY TIP",
+      "hook": "Your December budget in 3 steps.",
+      "steps": [
+        [
+          "Check what's coming in",
+          "Salary, side hustle, any money you're expecting this month."
+        ],
+        [
+          "Set aside the fixed stuff",
+          "Rent, bills and savings. Move them first, before anything else."
+        ],
+        [
+          "What's left is your cap",
+          "That's your December spending money. Not a naira more."
+        ]
+      ],
+      "outro": "Track it on Kepper."
+    },
+    {
+      "file": "2026-12-09-tip-where-money-went",
+      "variant": "dark",
+      "label": "MONEY HABIT",
+      "hook": "Where did my money go?",
+      "steps": [
+        [
+          "Sort every spend",
+          "Food, transport, bills, fun. Categories show you the leaks."
+        ],
+        [
+          "Check in every week",
+          "Five minutes on Sunday beats a shock in January."
+        ],
+        [
+          "Compare in vs. out",
+          "If expenses beat income, something has to give."
+        ]
+      ],
+      "outro": "Kepper sorts it for you."
+    },
+    {
+      "file": "2026-12-10-tip-split-bills",
+      "variant": "taupe",
+      "label": "GROUP MONEY",
+      "hook": "Split bills without the wahala.",
+      "steps": [
+        [
+          "Agree before you order",
+          "Equal split or pay for what you eat? Decide upfront."
+        ],
+        [
+          "Settle the same day",
+          "Everyone sends their share before going home."
+        ],
+        [
+          "Use Kepper Bill Split",
+          "It does the maths, so nobody has to chase anybody."
+        ]
+      ],
+      "outro": "Split it on Kepper."
+    },
+    {
+      "file": "2026-12-11-tip-weekend-check",
+      "variant": "cream",
+      "label": "WEEKEND CHECK",
+      "hook": "Before you spend this weekend, ask:",
+      "steps": [
+        [
+          "Is it in my budget?",
+          "If you didn't plan for it, pause before you pay."
+        ],
+        [
+          "Will I remember it next month?",
+          "Spend on the moments that actually matter."
+        ],
+        [
+          "What's left for next week?",
+          "Payday isn't tomorrow. Leave yourself a cushion."
+        ]
+      ],
+      "outro": "Plan it on Kepper."
+    }
+  ]
+}

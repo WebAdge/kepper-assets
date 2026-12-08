@@ -1,0 +1,73 @@
+# Kepper weekly social content playbook
+
+This is how Kepper's weekly social content is drafted. A scheduled Claude task runs every Saturday and follows it.
+**Nothing is ever published automatically.** Everything goes into Buffer as a draft, and Dare reviews and approves it.
+
+## Output for each week (Monday to Friday)
+
+| Slot (Africa/Lagos) | What | Channels |
+|---|---|---|
+| 9:00 AM | Branded graphic + caption | X, Instagram, LinkedIn |
+| 2:00 PM | Branded tip video (vertical, ~21 s, silent) + caption | X, Instagram (Reel), LinkedIn; MP4 + captions in the repo for TikTok and YouTube Shorts (Dare posts those himself) |
+| 6:00 PM | Branded graphic + caption | X, Instagram, LinkedIn |
+
+That is 10 graphics and 5 videos a week: 45 Buffer drafts.
+
+## Folder and file layout
+
+`social/YYYY-MM-DD-week/` (the date is that week's Monday) contains:
+- `content.json`: all graphic and video text for the week (same shape as `social/2026-12-08-week/content.json`)
+- `YYYY-MM-DD-am-<slug>.png` / `YYYY-MM-DD-pm-<slug>.png`: the graphics
+- `YYYY-MM-DD-tip-<slug>.mp4`: the videos
+- `video-captions.md`: TikTok caption, YouTube Shorts title and description for each video
+- `captions.md`: every Buffer caption, per slot and channel, so Dare can review in one place
+
+Generate with:
+```
+python3 tools/make_social_graphics.py social/<week>/ social/<week>/content.json
+python3 tools/make_tip_videos.py social/<week>/ social/<week>/content.json
+```
+Public file URL pattern (used for Buffer assets):
+`https://raw.githubusercontent.com/WebAdge/kepper-assets/main/social/<week>/<file>`
+
+## Brand
+
+- Colours: black, white, #C9AC9C (taupe). The layout is Dare's "Monday Reset" card design. Variants: `cream`, `dark`, `taupe`. Rotate them so neighbouring posts differ.
+- The official logo is in `brand/`; the generators already use it.
+- Theme and slogan: **Simplification.** Calm, clear, a little playful, Nigerian. Light Pidgin and local references are fine (owambe, wahala, "abeg"). Never preachy.
+- Graphics: two-line headline (line 1 at most ~16 characters, line 2 the payoff), one short sub line, a card with a label and exactly 3 short items. Use `"marker": "letters"` for poll/question posts.
+- Videos: the hook as a question or promise, 3 steps (title of 2–5 words plus one sentence), an outro line ending in "on Kepper." or similar.
+
+## Product facts you may use (and only these)
+
+- Bill payments: airtime, data, electricity, TV, from one Kepper Wallet
+- Kepper Wallet tracking by category, income and expense
+- Budgeting tools
+- Bill Split
+- A snapshot of your finances at a glance; design principle: never push all the information into the user's face at once
+- **Kepper Suite** (for businesses): invoicing, profit tracking with sales cost and withholding tax, POS management, budgets. Still *coming soon*: don't announce a launch, pricing or a trial unless Dare has said it's live.
+- Do NOT mention: linking multiple bank accounts (dropped), tax filing (paused), KYC verification as a service, interest rates, savings returns, or loans. Don't make claims about licences, security certifications or user numbers.
+
+## Content mix per week (guide)
+
+- About 40% money tips and habits (budgeting, saving, December/January, payday, transport, data)
+- About 30% product features (one feature per post, shown solving a real problem)
+- About 15% engagement (questions, polls, "tag a friend")
+- About 15% brand and business (Simplification, founder voice, Kepper Suite teaser)
+- Tie in to the calendar: payday (end of month), Detty December, Christmas, New Year resolutions, back-to-school, Valentine's, Ramadan or Easter, and so on.
+- Don't repeat a headline or angle used in the previous 4 weeks (check earlier `content.json` files).
+
+## Captions per channel
+
+- **X:** at most 280 characters, punchy, 0–1 hashtags, link `kepperhq.com` when relevant.
+- **Instagram:** a hook line, short body, a call to action ("Save this", "Tag a friend", "Link in bio 👆🏾"), 5 hashtags including #Kepper and #Simplification.
+- **LinkedIn:** 60–120 words, a thoughtful founder or brand voice, no hashtags or at most 2, end with `kepperhq.com`.
+
+## Buffer details
+
+- Organization: "My organization" `6b0ee31e505c8348bec7bbe8`; account timezone Africa/Lagos
+- Channels: X `6b0fc9e28541f09ecb18ae17` · Instagram `6b0efdc48541f09ecb0bff6e` · LinkedIn page `6b0ef1828541f09ecb0b549a`
+- Always `saveToDraft: true`, `mode: customScheduled`, `dueAt` with `+01:00`.
+- X and LinkedIn: `schedulingType: automatic`. Instagram: `schedulingType: notification` (personal profile), `metadata.instagram = {type: "post"|"reel", shouldShareToFeed: true}`; videos are `reel`.
+- Every image needs `altText`; every video needs `metadata.title`.
+- The free plan allows only 10 *scheduled* posts at a time (drafts are fine). Dare approves day by day.
