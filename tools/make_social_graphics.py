@@ -37,12 +37,20 @@ def spaced(d, xy, text, f, fill, track, anchor_right=False):
         d.text((x, y), c, font=f, fill=fill)
         x += w + track
 
-def logo(d, x0, y0, s, bar, mark=TAUPE):
-    # vector redraw of the Kepper mark, in a 70x80 unit box
-    t = lambda pts: [(x0 + px * s, y0 + py * s) for px, py in pts]
-    d.polygon(t([(17, 11), (27.5, 15), (19, 38), (8, 34)]), fill=mark)
-    d.polygon(t([(35, 7.5), (45, 11.5), (28, 44), (17.5, 40)]), fill=bar)
-    d.polygon(t([(52, 8), (62, 11), (41, 46), (56, 68), (47, 72), (30, 48)]), fill=mark)
+import numpy as np
+_LA = np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "logo_alpha.npy"))
+
+def logo(im, x0, y0, height, bar, mark=TAUPE):
+    """Paste the official Kepper mark (from logo_alpha.npy), recoloured: mark pieces + bar."""
+    a_t, a_b = _LA
+    alpha = np.clip(a_t + a_b, 0, 1)
+    safe = np.where(alpha > 0, alpha, 1)
+    rgb = (a_t[..., None] * np.array(mark) + a_b[..., None] * np.array(bar)) / safe[..., None]
+    rgba = np.dstack([np.clip(rgb, 0, 255), alpha * 255]).astype(np.uint8)
+    L = Image.fromarray(rgba, "RGBA")
+    w = int(L.width * height / L.height)
+    L = L.resize((w, int(height)), Image.LANCZOS)
+    im.paste(L, (int(x0), int(y0)), L)
 
 def render(out, variant, label, h1, h2, sub, card_label, items, marker="check"):
     c = V[variant]
@@ -54,7 +62,8 @@ def render(out, variant, label, h1, h2, sub, card_label, items, marker="check"):
     cx, cy, r = P(73, 965) + (105 * k,)
     d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=c["circle2"])
     # logo + wordmark
-    logo(d, *P(52, 38), 1.0 * k, c["logo_bar"], c.get("logo_mark", TAUPE))
+    logo(im, *P(52, 36), 80 * k, c["logo_bar"], c.get("logo_mark", TAUPE))
+    d = ImageDraw.Draw(im)
     spaced(d, P(747, 62), "KEPPER", font(BOLD, 17 * k), c["wordmark"], 3.2 * k, anchor_right=True)
     # label
     spaced(d, P(55, 172), label, font(SEMI, 20 * k), c["label"], 3.0 * k)
