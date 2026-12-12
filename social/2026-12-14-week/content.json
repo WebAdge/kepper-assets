@@ -1,0 +1,254 @@
+{
+  "week_start": "2026-12-14",
+  "graphics": [
+    {
+      "file": "2026-12-14-am-christmas-countdown",
+      "variant": "cream",
+      "label": "CHRISTMAS COUNTDOWN",
+      "h1": "11 days to go.",
+      "h2": "Plan it calmly.",
+      "sub": "A little planning now saves January.",
+      "card_label": "THIS WEEK, SORT OUT",
+      "items": [
+        "Your gift list",
+        "Your travel money",
+        "Bills before the break"
+      ]
+    },
+    {
+      "file": "2026-12-14-pm-gift-budget",
+      "variant": "dark",
+      "label": "BUDGETING",
+      "h1": "Gift list?",
+      "h2": "Give it a budget.",
+      "sub": "Generous now. No regrets in January.",
+      "card_label": "SET A LIMIT FOR",
+      "items": [
+        "Family",
+        "Friends & colleagues",
+        "Christmas Day food"
+      ]
+    },
+    {
+      "file": "2026-12-15-am-going-home",
+      "variant": "taupe",
+      "label": "TRAVEL TIP",
+      "h1": "Going home?",
+      "h2": "Budget the road.",
+      "sub": "Festive fares climb. Plan for it early.",
+      "card_label": "BEFORE YOU TRAVEL",
+      "items": [
+        "Book your ticket early",
+        "Keep a fare buffer",
+        "Budget for family visits"
+      ]
+    },
+    {
+      "file": "2026-12-15-pm-where-you-dey",
+      "variant": "cream",
+      "label": "LET'S TALK",
+      "h1": "This Christmas,",
+      "h2": "where you dey?",
+      "sub": "Tell us in the comments.",
+      "card_label": "ARE YOU...",
+      "items": [
+        "Travelling home",
+        "Staying in the city",
+        "Still deciding"
+      ],
+      "marker": "letters"
+    },
+    {
+      "file": "2026-12-16-am-bonus-landed",
+      "variant": "dark",
+      "label": "KEPPER WALLET",
+      "h1": "Bonus landed?",
+      "h2": "Give it a job.",
+      "sub": "Track every naira in and out.",
+      "card_label": "BEFORE IT DISAPPEARS",
+      "items": [
+        "Log it as income",
+        "Pay the bills first",
+        "Then plan the fun"
+      ]
+    },
+    {
+      "file": "2026-12-16-pm-holiday-data",
+      "variant": "taupe",
+      "label": "HOLIDAY TIP",
+      "h1": "Data finishing",
+      "h2": "too fast?",
+      "sub": "Holiday streaming eats data. Plan it.",
+      "card_label": "TRY THIS",
+      "items": [
+        "Download on Wi-Fi",
+        "Buy one bigger bundle",
+        "Top up from your wallet"
+      ]
+    },
+    {
+      "file": "2026-12-17-am-family-chip-in",
+      "variant": "cream",
+      "label": "BILL SPLIT",
+      "h1": "Family chip-in?",
+      "h2": "Split it fairly.",
+      "sub": "Contributions, minus the long talk.",
+      "card_label": "SPLIT THINGS LIKE",
+      "items": [
+        "Christmas food shopping",
+        "The family get-together",
+        "Shared trips to the village"
+      ]
+    },
+    {
+      "file": "2026-12-17-pm-built-calm",
+      "variant": "dark",
+      "label": "SIMPLIFICATION",
+      "h1": "Built calm.",
+      "h2": "On purpose.",
+      "sub": "We never show you everything at once.",
+      "card_label": "HOW WE BUILD KEPPER",
+      "items": [
+        "What matters, first",
+        "Details when you want them",
+        "No wahala on your screen"
+      ]
+    },
+    {
+      "file": "2026-12-18-am-kepper-suite",
+      "variant": "taupe",
+      "label": "KEPPER SUITE  ·  COMING SOON",
+      "h1": "Year-end books?",
+      "h2": "Simpler, soon.",
+      "sub": "For businesses that want clear numbers.",
+      "card_label": "WHAT'S COMING",
+      "items": [
+        "Invoices for your customers",
+        "Sales cost & WHT tracking",
+        "POS management"
+      ]
+    },
+    {
+      "file": "2026-12-18-pm-tag-a-friend",
+      "variant": "cream",
+      "label": "TAG A FRIEND",
+      "h1": "Tag the friend",
+      "h2": "who needs this.",
+      "sub": "Detty December don start o.",
+      "card_label": "YOU KNOW THE ONE...",
+      "items": [
+        "Owambe every weekend",
+        "Always on 'last spend'",
+        "Broke by January 5th"
+      ],
+      "marker": "letters"
+    }
+  ],
+  "videos": [
+    {
+      "file": "2026-12-14-tip-christmas-shopping",
+      "variant": "taupe",
+      "label": "MONEY TIP",
+      "hook": "Christmas shopping without the overspend.",
+      "steps": [
+        [
+          "Write the list first",
+          "Names, gifts and food. If it's not on the list, it waits."
+        ],
+        [
+          "Price it first",
+          "Check prices first so the total doesn't surprise you."
+        ],
+        [
+          "One budget only",
+          "One Christmas number. When it's done, you're done."
+        ]
+      ],
+      "outro": "Budget it on Kepper."
+    },
+    {
+      "file": "2026-12-15-tip-before-you-travel",
+      "variant": "dark",
+      "label": "TRAVEL TIP",
+      "hook": "Travelling home? Sort 3 things first.",
+      "steps": [
+        [
+          "Pay your bills ahead",
+          "Light, TV and data sorted, so nothing cuts off while you're away."
+        ],
+        [
+          "Set a travel budget",
+          "Fares, food on the road and gifts for family. Write the number down."
+        ],
+        [
+          "Keep a road buffer",
+          "Delays happen. Keep a little aside that you won't touch."
+        ]
+      ],
+      "outro": "Sort it on Kepper."
+    },
+    {
+      "file": "2026-12-16-tip-paid-early",
+      "variant": "cream",
+      "label": "MONEY HABIT",
+      "hook": "Paid early for Christmas? Make it last.",
+      "steps": [
+        [
+          "Ring-fence January",
+          "Move January's rent and bills money aside before the fun starts."
+        ],
+        [
+          "Go week by week",
+          "Give each week its own amount. Weekly limits are easier to keep."
+        ],
+        [
+          "Keep a soft landing",
+          "A small buffer for early January, before the next payday."
+        ]
+      ],
+      "outro": "Plan it on Kepper."
+    },
+    {
+      "file": "2026-12-17-tip-hosting-christmas",
+      "variant": "taupe",
+      "label": "HOSTING TIP",
+      "hook": "Hosting Christmas? Plan your menu money.",
+      "steps": [
+        [
+          "Count your guests",
+          "Know how many people you're feeding before you go to market."
+        ],
+        [
+          "Buy dry foods early",
+          "Prices climb closer to the 25th. Rice, oil and drinks can't wait."
+        ],
+        [
+          "Let family chip in",
+          "Family contributing? Bill Split keeps it clear and fair."
+        ]
+      ],
+      "outro": "Split it on Kepper."
+    },
+    {
+      "file": "2026-12-18-tip-calmer-january",
+      "variant": "dark",
+      "label": "NEW YEAR PREP",
+      "hook": "A calmer January starts this week.",
+      "steps": [
+        [
+          "List January's bills",
+          "Rent, school fees, subscriptions. Know what's coming."
+        ],
+        [
+          "Find your leaks",
+          "Your biggest categories show where to cut first."
+        ],
+        [
+          "Pick one goal",
+          "One clear goal beats ten resolutions."
+        ]
+      ],
+      "outro": "Start it on Kepper."
+    }
+  ]
+}
