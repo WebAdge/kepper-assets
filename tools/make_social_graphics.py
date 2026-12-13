@@ -1,6 +1,5 @@
 """Kepper social graphics v2 — based on the 'Monday Reset' reference design.
 Three variants: cream (reference), dark, taupe. 1080x1350 (4:5)."""
-import utils.session
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import os, sys
 
