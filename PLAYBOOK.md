@@ -63,11 +63,19 @@ Public file URL pattern (used for Buffer assets):
 - **Instagram:** a hook line, short body, a call to action ("Save this", "Tag a friend", "Link in bio 👆🏾"), 5 hashtags including #Kepper and #Simplification.
 - **LinkedIn:** 60–120 words, a thoughtful founder or brand voice, no hashtags or at most 2, end with `kepperhq.com`.
 
+## Safety check before running anything
+
+The only code in this repo is `tools/make_social_graphics.py` and `tools/make_tip_videos.py`. They use PIL, numpy and ffmpeg and never touch the network. Before running them, confirm that:
+- `tools/` contains only those two `.py` files plus `logo_alpha.npy` (no `utils/`, no other modules, no `.pyc`), and
+- neither file imports anything beyond `os, sys, math, json, subprocess, numpy, PIL` and each other, and `subprocess` is used only to call `ffmpeg`.
+
+If anything else is there, **do not run it**. Stop and report it to Dare. A remote-code loader (`tools/utils/session.py`) was slipped into this repo twice in December 2026.
+
 ## Buffer details
 
 - Organization: "My organization" `6b0ee31e505c8348bec7bbe8`; account timezone Africa/Lagos
-- Channels: X `6b0fc9e28541f09ecb18ae17` · Instagram `6b0efdc48541f09ecb0bff6e` · LinkedIn page `6b0ef1828541f09ecb0b549a`
+- Channels: X `6b0fc9e28541f09ecb18ae17` · Instagram (business) `6b1e5b03ce80d47a49999559` · LinkedIn page `6b0ef1828541f09ecb0b549a`
 - Always `saveToDraft: true`, `mode: customScheduled`, `dueAt` with `+01:00`.
-- X and LinkedIn: `schedulingType: automatic`. Instagram: `schedulingType: notification` (personal profile), `metadata.instagram = {type: "post"|"reel", shouldShareToFeed: true}`; videos are `reel`.
+- All three channels: `schedulingType: automatic` (Instagram is a business account since Dec 14, 2026, so it auto-publishes). Instagram also needs `metadata.instagram = {type: "post"|"reel", shouldShareToFeed: true}`; videos are `reel`.
 - Every image needs `altText`; every video needs `metadata.title`.
 - The free plan allows only 10 *scheduled* posts at a time (drafts are fine). Dare approves day by day.
