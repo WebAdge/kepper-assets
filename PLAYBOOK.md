@@ -27,6 +27,16 @@ Generate with:
 python3 tools/make_social_graphics.py social/<week>/ social/<week>/content.json
 python3 tools/make_tip_videos.py social/<week>/ social/<week>/content.json
 ```
+
+### YouTube (via Metricool, since Dec 15, 2026)
+
+YouTube Shorts are scheduled through **Metricool**, not Buffer: brand `8902185` (timezone Africa/Lagos), YouTube channel `UCWWWYaX8n_YPLDyLxHB1zfw`. Each weekday has two Shorts:
+- **2:00 PM**: that day's tip video with the music bed added (`python3 tools/make_walkthrough_videos.py --music <tip>.mp4 <tip>-yt.mp4`)
+- **7:00 PM**: a product walkthrough (phone mockup) or a Money 101 explainer (card), from `social/<week>/youtube.json`:
+  `python3 tools/make_walkthrough_videos.py social/<week>/ social/<week>/youtube.json`
+  Aim for 3 walkthroughs and 1 to 2 explainers a week. Walkthrough screens are illustrations of features from the allowed list above. Never show a feature that isn't on the list.
+- Titles and descriptions go in `social/<week>/youtube-captions.md`.
+- Create every post with `draft: true` so Dare approves it in Metricool. Use `youtubeData` {type: "short", privacy: "public", madeForKids: false, category: "EDUCATION"}.
 Public file URL pattern (used for Buffer assets):
 `https://raw.githubusercontent.com/WebAdge/kepper-assets/main/social/<week>/<file>`
 
@@ -65,9 +75,9 @@ Public file URL pattern (used for Buffer assets):
 
 ## Safety check before running anything
 
-The only code in this repo is `tools/make_social_graphics.py` and `tools/make_tip_videos.py`. They use PIL, numpy and ffmpeg and never touch the network. Before running them, confirm that:
-- `tools/` contains only those two `.py` files plus `logo_alpha.npy` (no `utils/`, no other modules, no `.pyc`), and
-- neither file imports anything beyond `os, sys, math, json, subprocess, numpy, PIL` and each other, and `subprocess` is used only to call `ffmpeg`.
+The only code in this repo is `tools/make_social_graphics.py`, `tools/make_tip_videos.py` and `tools/make_walkthrough_videos.py` (added Dec 15, 2026). They use PIL, numpy and ffmpeg and never touch the network. Before running them, confirm that:
+- `tools/` contains only those three `.py` files plus `logo_alpha.npy` (no `utils/`, no other modules, no `.pyc`), and
+- no file imports anything beyond `os, sys, math, json, subprocess, numpy, PIL` and each other, and `subprocess` is used only to call `ffmpeg` / `ffprobe`.
 
 If anything else is there, **do not run it**. Stop and report it to Dare. A remote-code loader (`tools/utils/session.py`) was slipped into this repo twice in December 2026.
 
