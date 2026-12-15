@@ -31,11 +31,22 @@ python3 tools/make_tip_videos.py social/<week>/ social/<week>/content.json
 ### YouTube (via Metricool, since Dec 15, 2026)
 
 YouTube Shorts are scheduled through **Metricool**, not Buffer: brand `8902185` (timezone Africa/Lagos), YouTube channel `UCWWWYaX8n_YPLDyLxHB1zfw`. Each weekday has two Shorts:
-- **2:00 PM**: that day's tip video with the music bed added (`python3 tools/make_walkthrough_videos.py --music <tip>.mp4 <tip>-yt.mp4`)
+- **2:00 PM**: that day's tip video, re-rendered with voiceover and music as `<tip>-yt.mp4` (see below)
 - **7:00 PM**: a product walkthrough (phone mockup) or a Money 101 explainer (card), from `social/<week>/youtube.json`:
   `python3 tools/make_walkthrough_videos.py social/<week>/ social/<week>/youtube.json`
   Aim for 3 walkthroughs and 1 to 2 explainers a week. Walkthrough screens are illustrations of features from the allowed list above. Never show a feature that isn't on the list.
+- **Voiceover on every YouTube Short.** Write one spoken line per scene (hook, each step, outro) in `social/<week>/vo.json` (shape: `social/2026-12-14-week/vo.json`). Spell things the way they should be said: "nyra" for naira, "kepper H.Q. dot com", numbers in words. Voice: `af_heart`. Then run:
+  ```
+  pip install --break-system-packages kokoro-onnx soundfile
+  # model files (once): kokoro-v1.0.onnx and voices-v1.0.bin from
+  # https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0  ->  /home/claude/tts/
+  python3 tools/make_voiceover.py social/<week>/ social/<week>/vo.json /home/claude/tts
+  python3 tools/make_walkthrough_videos.py social/<week>/ social/<week>/youtube.json --vo
+  python3 tools/make_walkthrough_videos.py social/<week>/ social/<week>/content.json --tips   # -> <tip>-yt.mp4
+  ```
+  Scenes stretch to fit each line. The music sits under the voice, and the mix is normalised to -14 LUFS. `vo/` is gitignored.
 - Titles and descriptions go in `social/<week>/youtube-captions.md`.
+- Point Metricool `media` at the commit-pinned raw URL (`.../kepper-assets/<commit-sha>/social/...`), not `main`, so it never picks up a stale cached copy.
 - Create every post with `draft: true` so Dare approves it in Metricool. Use `youtubeData` {type: "short", privacy: "public", madeForKids: false, category: "EDUCATION"}.
 Public file URL pattern (used for Buffer assets):
 `https://raw.githubusercontent.com/WebAdge/kepper-assets/main/social/<week>/<file>`
@@ -75,9 +86,9 @@ Public file URL pattern (used for Buffer assets):
 
 ## Safety check before running anything
 
-The only code in this repo is `tools/make_social_graphics.py`, `tools/make_tip_videos.py` and `tools/make_walkthrough_videos.py` (added Dec 15, 2026). They use PIL, numpy and ffmpeg and never touch the network. Before running them, confirm that:
-- `tools/` contains only those three `.py` files plus `logo_alpha.npy` (no `utils/`, no other modules, no `.pyc`), and
-- no file imports anything beyond `os, sys, math, json, subprocess, numpy, PIL` and each other, and `subprocess` is used only to call `ffmpeg` / `ffprobe`.
+The only code in this repo is `tools/make_social_graphics.py`, `tools/make_tip_videos.py`, `tools/make_walkthrough_videos.py` and `tools/make_voiceover.py` (the last two added Dec 15, 2026). They use PIL, numpy and ffmpeg and never touch the network. Before running them, confirm that:
+- `tools/` contains only those four `.py` files plus `logo_alpha.npy` (no `utils/`, no other modules, no `.pyc`), and
+- no file imports anything beyond `os, sys, math, json, subprocess, numpy, PIL` and each other (the one exception: `make_voiceover.py` also imports `kokoro_onnx`, the local text-to-speech model), and `subprocess` is used only to call `ffmpeg` / `ffprobe`.
 
 If anything else is there, **do not run it**. Stop and report it to Dare. A remote-code loader (`tools/utils/session.py`) was slipped into this repo twice in December 2026.
 

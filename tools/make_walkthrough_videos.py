@@ -182,7 +182,7 @@ def caption_items(c, n, total, title, sub, label):
     items.append((text_layer(sl, fs, c["sub"], 52), y, 0.2))
     return items
 
-def frames(c, video, scenes_text):
+def frames(c, video, scenes_text, step_durs=None):
     """scenes_text: hook/outro scenes from make_tip_videos.make_scenes (steps removed)."""
     bg = background(c)
     mode = video.get("frame", "phone")
@@ -205,12 +205,13 @@ def frames(c, video, scenes_text):
     pf = phone_frame(c) if mode == "phone" else None
     shadow = Image.new("RGBA", (sw + 40, sh + 40), (0, 0, 0, 0))
     ImageDraw.Draw(shadow).rounded_rectangle((20, 30, sw + 20, sh + 30), rad, fill=(0, 0, 0, 60))
-    STEP = video.get("step_dur", 4.8)
+    if step_durs is None:
+        step_durs = [video.get("step_dur", 4.8)] * len(steps)
     timeline = [("text", hook)] + [("step", i) for i in range(len(steps))] + [("text", outro)]
-    total = hook["dur"] + STEP * len(steps) + outro["dur"]
+    total = hook["dur"] + sum(step_durs) + outro["dur"]
     T = 0.0
     for kind, s in timeline:
-        dur = s["dur"] if kind == "text" else STEP
+        dur = s["dur"] if kind == "text" else step_durs[s]
         n = int(round(dur * FPS))
         if kind == "step":
             caps = caption_items(c, s + 1, len(steps), steps[s]["title"], steps[s]["sub"], video["label"])
@@ -315,49 +316,113 @@ def music_bed(seconds, seed=7):
     g = 0.32 / peak
     return np.stack([L * g, R * g], axis=1).astype(np.float32)
 
-def add_music(src, dst):
+def add_music(src, dst, vo_track=None):
+    """Mux the music bed under src. vo_track: mono float32 24 kHz voice track (same length) -> bed is lowered
+    under the voice and the mix is loudness-normalised for YouTube (-14 LUFS)."""
     dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
                                          "-of", "csv=p=0", src]).decode().strip())
     raw = dst + ".pcm"
     music_bed(dur).tofile(raw)
     tmp = dst + ".tmp.mp4"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-f", "f32le", "-ar", str(SR), "-ac", "2",
-                    "-i", raw, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
-                    "-shortest", "-movflags", "+faststart", tmp], check=True)
-    os.remove(raw); os.replace(tmp, dst)
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", raw]
+    if vo_track is None:
+        cmd += ["-map", "0:v", "-map", "1:a"]
+    else:
+        vraw = dst + ".vo.pcm"
+        vo_track.astype(np.float32).tofile(vraw)
+        cmd += ["-f", "f32le", "-ar", str(VO_SR), "-ac", "1", "-i", vraw, "-filter_complex",
+                "[2:a]aresample=44100,pan=stereo|c0=c0|c1=c0[v];[1:a]volume=0.38[m];"
+                "[m][v]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100[a]",
+                "-map", "0:v", "-map", "[a]"]
+    cmd += ["-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", tmp]
+    subprocess.run(cmd, check=True)
+    os.remove(raw)
+    if vo_track is not None: os.remove(vraw)
+    os.replace(tmp, dst)
 
-# ---------------------------------------------------------------- render
-def render(outdir, video, stills=False):
-    c = V[video["variant"]]
-    sc = make_scenes(c, video["label"], video["hook"], [], video["outro"])
-    name = video["file"]
-    if stills:
-        STEP = video.get("step_dur", 4.8)
-        marks = [sc[0]["dur"] * 0.7] + [sc[0]["dur"] + STEP * i + 3.0 for i in range(len(video["steps"]))]
-        marks.append(sc[0]["dur"] + STEP * len(video["steps"]) + sc[-1]["dur"] * 0.7)
-        want = {int(m * FPS): i for i, m in enumerate(marks)}
-        for fi, im in enumerate(frames(c, video, sc)):
-            if fi in want: im.save(os.path.join(outdir, f"{name}-s{want[fi]}.png"))
-        return
+# ---------------------------------------------------------------- voiceover timing
+VO_SR, VO_LEAD, VO_TAIL = 24000, 0.45, 0.75
+
+def load_vo(vodir, name, n):
+    clips = []
+    for i in range(n):
+        p = os.path.join(vodir, f"{name}-s{i}.f32")
+        if not os.path.exists(p): raise SystemExit(f"missing voiceover clip {p} (run make_voiceover.py)")
+        clips.append(np.fromfile(p, dtype=np.float32))
+    return clips
+
+def fit(default, clip):
+    return max(default, round(VO_LEAD + len(clip) / VO_SR + VO_TAIL, 2))
+
+def vo_track(durs, clips):
+    total = sum(durs)
+    out = np.zeros(int(total * VO_SR) + VO_SR, np.float32)
+    t = 0.0
+    for d, c in zip(durs, clips):
+        a = int((t + VO_LEAD) * VO_SR); out[a:a + len(c)] += c; t += d
+    return out[:int(total * VO_SR)]
+
+def encode(outdir, name, frame_iter, vo=None):
     tmp = os.path.join(outdir, f".{name}.silent.mp4")
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
            "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
            "-pix_fmt", "yuv420p", "-movflags", "+faststart", tmp]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    for im in frames(c, video, sc):
+    for im in frame_iter:
         p.stdin.write(im.convert("RGB").tobytes())
     p.stdin.close()
     if p.wait() != 0: raise SystemExit(f"ffmpeg failed for {name}")
-    add_music(tmp, os.path.join(outdir, f"{name}.mp4"))
+    add_music(tmp, os.path.join(outdir, f"{name}.mp4"), vo)
     os.remove(tmp)
+
+def render_tip(outdir, tip, vodir, out_name):
+    """Re-render a make_tip_videos video (content.json entry) with scene lengths fitted to its voiceover."""
+    import make_tip_videos as tv
+    c = V[tip["variant"]]
+    scenes = tv.make_scenes(c, tip["label"], tip["hook"], [tuple(s) for s in tip["steps"]], tip["outro"])
+    clips = load_vo(vodir, tip["file"], len(scenes))
+    for s, clip in zip(scenes, clips): s["dur"] = fit(s["dur"], clip)
+    encode(outdir, out_name, tv.frames(c, scenes), vo_track([s["dur"] for s in scenes], clips))
+
+# ---------------------------------------------------------------- render
+def render(outdir, video, stills=False, vodir=None):
+    c = V[video["variant"]]
+    sc = make_scenes(c, video["label"], video["hook"], [], video["outro"])
+    name = video["file"]
+    n = len(video["steps"])
+    step_durs = [video.get("step_dur", 4.8)] * n
+    vo = None
+    if vodir:
+        clips = load_vo(vodir, name, n + 2)
+        sc[0]["dur"] = fit(sc[0]["dur"], clips[0]); sc[-1]["dur"] = fit(sc[-1]["dur"], clips[-1])
+        step_durs = [fit(d, cl) for d, cl in zip(step_durs, clips[1:-1])]
+        vo = vo_track([sc[0]["dur"]] + step_durs + [sc[-1]["dur"]], clips)
+    if stills:
+        starts = np.cumsum([sc[0]["dur"]] + step_durs)
+        marks = [sc[0]["dur"] * 0.7] + [starts[i] - step_durs[i] + 3.0 for i in range(n)] + [starts[-1] + sc[-1]["dur"] * 0.7]
+        want = {int(m * FPS): i for i, m in enumerate(marks)}
+        for fi, im in enumerate(frames(c, video, sc, step_durs)):
+            if fi in want: im.save(os.path.join(outdir, f"{name}-s{want[fi]}.png"))
+        return
+    encode(outdir, name, frames(c, video, sc, step_durs), vo)
 
 if __name__ == "__main__":
     if sys.argv[1] == "--music":
         add_music(sys.argv[2], sys.argv[3]); sys.exit()
     import json
     out, cj = sys.argv[1], sys.argv[2]
-    only = [a for a in sys.argv[3:] if not a.startswith("--")]
-    for v in json.load(open(cj))["walkthroughs"]:
+    args = sys.argv[3:]
+    vodir = os.path.join(out, "vo") if "--vo" in args else None
+    only = [a for a in args if not a.startswith("--")]
+    data = json.load(open(cj))
+    if "--tips" in args:
+        # cj is the week's content.json: re-render tip videos with voiceover as <file>-yt.mp4
+        for t in data["videos"]:
+            if only and t["file"] not in only: continue
+            render_tip(out, t, vodir or os.path.join(out, "vo"), t["file"] + "-yt")
+            print("done", t["file"] + "-yt", flush=True)
+        sys.exit()
+    for v in data["walkthroughs"]:
         if only and v["file"] not in only: continue
-        render(out, v, stills="--frames" in sys.argv)
+        render(out, v, stills="--frames" in sys.argv, vodir=vodir)
         print("done", v["file"], flush=True)

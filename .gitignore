@@ -1,3 +1,6 @@
 config.bat
 node_modules
 __pycache__/
+
+# generated voiceover clips
+social/*/vo/

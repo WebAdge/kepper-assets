@@ -1,6 +1,6 @@
 # YouTube Shorts: week of Dec 14 (scheduled in Metricool)
 
-All times are Africa/Lagos. Every Short has a soft music bed and is set to Public, not made for kids, category Education.
+All times are Africa/Lagos. Every Short has a voiceover over a soft music bed, and is set to Public, not made for kids, category Education.
 
 | Day | Time | File | Type |
 |---|---|---|---|
