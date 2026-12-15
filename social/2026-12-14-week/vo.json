@@ -1,6 +1,8 @@
 {
-  "_note": "One line per scene: hook, each step, outro. Write numbers and the URL the way they should be spoken.",
-  "voice": "af_heart",
+  "_note": "One line per scene: hook, each step, outro. Write numbers and the URL the way they should be spoken. Voiced in Dare's own cloned voice via the ElevenLabs connector.",
+  "engine": "elevenlabs",
+  "voice": "Dare Gentleman (ElevenLabs voice_id N4RKkUdKAabPknlaRpSm)",
+  "model": "eleven_multilingual_v2",
   "videos": {
     "2026-12-15-yt-set-a-budget": [
       "Here's how to set a budget on Kepper, in under a minute.",
@@ -11,8 +13,8 @@
       "Budget it on Kepper. Get started at kepper H.Q. dot com."
     ],
     "2026-12-16-yt-50-30-20": [
-      "The fifty, thirty, twenty rule, explained in nyra.",
-      "Start with your take-home pay. What actually lands after tax. Let's say, three hundred thousand nyra.",
+      "The fifty, thirty, twenty rule, explained in naira.",
+      "Start with your take-home pay. What actually lands after tax. Let's say, three hundred thousand naira.",
       "Fifty percent goes to needs. Rent, food, transport and bills. That's one hundred and fifty thousand.",
       "Thirty percent is for wants. Outings, parties, little treats. Ninety thousand, guilt-free.",
       "And twenty percent is for future you. Savings and emergency money. Move it first, on payday.",
