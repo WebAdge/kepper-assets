@@ -8,7 +8,7 @@ This is how Kepper's weekly social content is drafted. A scheduled Claude task r
 | Slot (Africa/Lagos) | What | Channels |
 |---|---|---|
 | 9:00 AM | Branded graphic + caption | X, Instagram, LinkedIn |
-| 2:00 PM | Branded tip video (vertical, ~21 s, silent) + caption | X, Instagram (Reel), LinkedIn; MP4 + captions in the repo for TikTok and YouTube Shorts (Dare posts those himself) |
+| 2:00 PM | Branded tip video (vertical, ~21 s, silent) + caption | X, Instagram (Reel), LinkedIn. The voiced version also goes to YouTube and TikTok via Metricool (below) |
 | 6:00 PM | Branded graphic + caption | X, Instagram, LinkedIn |
 
 That is 10 graphics and 5 videos a week: 45 Buffer drafts.
@@ -20,6 +20,7 @@ That is 10 graphics and 5 videos a week: 45 Buffer drafts.
 - `YYYY-MM-DD-am-<slug>.png` / `YYYY-MM-DD-pm-<slug>.png`: the graphics
 - `YYYY-MM-DD-tip-<slug>.mp4`: the videos
 - `video-captions.md`: TikTok caption, YouTube Shorts title and description for each video
+- `tiktok-captions.md`: the TikTok caption for each of the week's 9 voiced videos (5 tips + 4 Shorts)
 - `captions.md`: every Buffer caption, per slot and channel, so Dare can review in one place
 
 Generate with:
@@ -49,6 +50,17 @@ YouTube Shorts are scheduled through **Metricool**, not Buffer: brand `8902185` 
 - Titles and descriptions go in `social/<week>/youtube-captions.md`.
 - Point Metricool `media` at the commit-pinned raw URL (`.../kepper-assets/<commit-sha>/social/...`), not `main`, so it never picks up a stale cached copy.
 - Create every post with `draft: true` so Dare approves it in Metricool. Use `youtubeData` {type: "short", privacy: "public", madeForKids: false, category: "EDUCATION"}.
+
+### TikTok (via Metricool, from the week of Dec 21, 2026)
+
+TikTok `@kepperhq` is connected to the same Metricool brand `8902185`. TikTok posts are **the same 9 voiced videos as YouTube** (Dare's own voice, with music), nothing TikTok-only:
+- **9:00 AM Mon–Fri**: that day's tip video, `<tip>-yt.mp4`
+- **6:00 PM** on the 4 days that have a new Short: that walkthrough or explainer Short
+- Captions in `social/<week>/tiktok-captions.md`: a hook line, one or two short sentences, a light call to action (save, tag, comment), and 4–6 hashtags ending with `#kepper` (e.g. `#moneytips #budgeting #lagos #naijatiktok #kepper`). Under 300 characters. No pricing or launch dates for Kepper Suite (it is "coming soon").
+- Create each post with `createScheduledPost`, `blogId` `8902185`, info `"draft": true`, `"autoPublish": true`, `providers` `[{"network":"tiktok"}]`, `publicationDate` {dateTime, timezone "Africa/Lagos"}, `text` = the caption, `media` = the commit-pinned raw URL of the MP4, and `tiktokData` {privacyOption "PUBLIC_TO_EVERYONE", disableComment false, disableDuet false, disableStitch false, commercialContentOwnBrand true, commercialContentThirdParty false, autoAddMusic false, isAigc false}. `commercialContentOwnBrand` is TikTok's "Your brand" promotional label.
+- Before creating any, check `getScheduledPosts` for that week so nothing is scheduled twice.
+- Everything is a draft: Dare approves each TikTok post in Metricool.
+
 Public file URL pattern (used for Buffer assets):
 `https://raw.githubusercontent.com/WebAdge/kepper-assets/main/social/<week>/<file>`
 
