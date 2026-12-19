@@ -1,0 +1,75 @@
+{
+  "_note": "One line per scene: hook, each step, outro. Write numbers and the URL the way they should be spoken. Voiced in Dare's own cloned voice via the ElevenLabs connector.",
+  "engine": "elevenlabs",
+  "voice": "Dare Gentleman (ElevenLabs voice_id N4RKkUdKAabPknlaRpSm)",
+  "model": "eleven_multilingual_v2",
+  "videos": {
+    "2026-12-21-yt-split-a-bill": [
+      "Going out as a group this Christmas? Here's how to split the bill on Kepper.",
+      "Open Bill Split, right from your home screen.",
+      "Enter the total. Lunch for four came to forty-eight thousand naira.",
+      "Kepper does the maths. Twelve thousand each. Nobody argues over the calculator.",
+      "Saved. Everyone knows their share before the plates are cleared.",
+      "Split it on Kepper. Get started at kepper H.Q. dot com."
+    ],
+    "2026-12-22-yt-buy-data": [
+      "Holiday streaming eats data. Here's how to top up in a few taps.",
+      "From your Kepper Wallet, tap Bills. Airtime, data, electricity and TV, all in one place.",
+      "Choose data.",
+      "Enter the phone number and the amount. Check the number twice, then pay.",
+      "Done. You're connected for Christmas, and it's filed under bills in your wallet.",
+      "Top up on Kepper. Get started at kepper H.Q. dot com."
+    ],
+    "2026-12-23-yt-emergency-fund": [
+      "What is an emergency fund? Let's explain it in naira.",
+      "It's money for surprises. A sick day, a broken phone, a late salary. Not for Christmas shopping.",
+      "Aim for three months of your needs. If your needs are one hundred and fifty thousand a month, that's four hundred and fifty thousand.",
+      "Start small. Ten thousand naira a month still counts. Move it on payday.",
+      "And use it only for real emergencies. If you use it, refill it first, before the fun money.",
+      "Plan it on Kepper. Get started at kepper H.Q. dot com."
+    ],
+    "2026-12-24-yt-track-spending": [
+      "Track your Christmas spending as you go, not in January.",
+      "Open your Kepper Wallet. Every naira in and out, in one place.",
+      "Switch to expenses, and see each spend with its category.",
+      "Everything is sorted by category, so you see which part of Christmas costs the most.",
+      "And you always know what's left. Calm on the twenty-fifth, ready for January.",
+      "Track it on Kepper. Get started at kepper H.Q. dot com."
+    ],
+    "2026-12-21-tip-going-out": [
+      "Going out this Christmas? Do this first.",
+      "One. Set a night budget. Decide what tonight costs before you step out.",
+      "Two. Plan the ride home. Keep your transport money aside, and don't spend it on one more round.",
+      "Three. Sharing the bill? Agree how to split it before anyone orders.",
+      "Split it on Kepper. Get started at kepper H.Q. dot com."
+    ],
+    "2026-12-22-tip-kids-money": [
+      "Kids home for the holidays? Teach them one money lesson.",
+      "One. Give a small allowance. A fixed amount for the week, theirs to manage.",
+      "Two. Let them choose. Sweets now, or a toy later? Let them decide.",
+      "Three. At the weekend, count what's left together.",
+      "Start the habit with Kepper. Get started at kepper H.Q. dot com."
+    ],
+    "2026-12-23-tip-family-requests": [
+      "Family asking for money this Christmas? Here's a calm way to handle it.",
+      "One. Pick a giving number. Decide how much you can give this season, and write it down.",
+      "Two. Give from that pot. Every request comes from that number, not from your rent.",
+      "Three. When the pot is empty, it's okay to kindly say, not this time.",
+      "Plan your giving on Kepper. Get started at kepper H.Q. dot com."
+    ],
+    "2026-12-24-tip-christmas-eve": [
+      "It's Christmas Eve. Three quick money checks before tomorrow.",
+      "One. See what's left in your wallet, so tomorrow has no surprises.",
+      "Two. Top up your light and data tonight. Nobody wants to buy units on the twenty-fifth.",
+      "Three. Set January aside. Rent and bills money stays out of the celebrations.",
+      "Check it on Kepper. Get started at kepper H.Q. dot com."
+    ],
+    "2026-12-25-tip-free-gifts": [
+      "Merry Christmas! Here are three gifts that cost nothing.",
+      "One. Call someone you miss. Five minutes on the phone can make their whole day.",
+      "Two. Cook together. The kitchen is where the best stories happen.",
+      "Three. Say thank you, to the people who carried you through this year.",
+      "Merry Christmas from all of us at Kepper. Get started at kepper H.Q. dot com."
+    ]
+  }
+}
