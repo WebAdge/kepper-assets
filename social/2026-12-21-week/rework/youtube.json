@@ -1,0 +1,622 @@
+{
+ "walkthroughs": [
+  {
+   "file": "2026-12-21-yt-split-a-bill",
+   "variant": "cream",
+   "label": "KEPPER WALKTHROUGH",
+   "hook": "Split a group outing on Kepper, the easy way.",
+   "outro": "Split it on Kepper.",
+   "steps": [
+    {
+     "title": "Open Bill Split",
+     "sub": "It sits right on your home screen.",
+     "tap": 4,
+     "screen": [
+      [
+       "top",
+       "Home"
+      ],
+      [
+       "balance",
+       "KEPPER WALLET",
+       "₦142,300.00"
+      ],
+      [
+       "row",
+       "Budgets",
+       "›",
+       "Set limits that fit your pay",
+       "B"
+      ],
+      [
+       "row",
+       "Bills",
+       "›",
+       "Airtime, data, light, TV",
+       "₦"
+      ],
+      [
+       "row",
+       "Bill Split",
+       "›",
+       "Share costs, skip the wahala",
+       "S"
+      ]
+     ]
+    },
+    {
+     "title": "Enter the total",
+     "sub": "Friday dinner for four came to ₦48,000.",
+     "tap": 3,
+     "screen": [
+      [
+       "top",
+       "New split"
+      ],
+      [
+       "input",
+       "What's it for?",
+       "Friday dinner"
+      ],
+      [
+       "input",
+       "Total bill",
+       "₦48,000",
+       "focus"
+      ],
+      [
+       "seg",
+       [
+        "Equal",
+        "Custom"
+       ],
+       "Equal"
+      ],
+      [
+       "note",
+       "Example figures. Use your own."
+      ]
+     ]
+    },
+    {
+     "title": "See each share",
+     "sub": "Kepper does the maths. Nobody argues over the calculator.",
+     "tap": 5,
+     "screen": [
+      [
+       "top",
+       "Friday dinner"
+      ],
+      [
+       "row",
+       "You",
+       "₦12,000",
+       "Paid the bill",
+       "Y"
+      ],
+      [
+       "row",
+       "Tolu",
+       "₦12,000",
+       null,
+       "T"
+      ],
+      [
+       "row",
+       "Chidi",
+       "₦12,000",
+       null,
+       "C"
+      ],
+      [
+       "row",
+       "Amaka",
+       "₦12,000",
+       null,
+       "A"
+      ],
+      [
+       "button",
+       "Save split"
+      ]
+     ]
+    },
+    {
+     "title": "Sorted, no chasing",
+     "sub": "Everyone knows their share before the plates are cleared.",
+     "screen": [
+      [
+       "top",
+       ""
+      ],
+      [
+       "check",
+       "Split saved",
+       "4 people · ₦12,000 each"
+      ],
+      [
+       "row",
+       "Total",
+       "₦48,000",
+       null,
+       "₦"
+      ],
+      [
+       "row",
+       "Category",
+       "Food",
+       null,
+       "F"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "file": "2026-12-22-yt-buy-data",
+   "variant": "dark",
+   "label": "KEPPER WALKTHROUGH",
+   "hook": "Buy your data in a few taps.",
+   "outro": "Top up on Kepper.",
+   "steps": [
+    {
+     "title": "Tap Bills",
+     "sub": "Airtime, data, electricity and TV, all in one place.",
+     "tap": 3,
+     "screen": [
+      [
+       "top",
+       "Home"
+      ],
+      [
+       "balance",
+       "KEPPER WALLET",
+       "₦142,300.00"
+      ],
+      [
+       "row",
+       "Budgets",
+       "›",
+       "Set limits that fit your pay",
+       "B"
+      ],
+      [
+       "row",
+       "Bills",
+       "›",
+       "Airtime, data, light, TV",
+       "₦"
+      ],
+      [
+       "row",
+       "Bill Split",
+       "›",
+       "Share costs, skip the wahala",
+       "S"
+      ]
+     ]
+    },
+    {
+     "title": "Choose Data",
+     "sub": "December streaming eats data. Plan for it.",
+     "screen": [
+      [
+       "top",
+       "Pay bills"
+      ],
+      [
+       "grid",
+       [
+        "Airtime",
+        "Data",
+        "Electricity",
+        "TV"
+       ],
+       "Data"
+      ],
+      [
+       "note",
+       "Paid straight from your Kepper Wallet."
+      ]
+     ]
+    },
+    {
+     "title": "Enter number and amount",
+     "sub": "Check the number twice, then pay.",
+     "tap": 4,
+     "screen": [
+      [
+       "top",
+       "Data"
+      ],
+      [
+       "input",
+       "Phone number",
+       "0803 000 0000"
+      ],
+      [
+       "input",
+       "Amount",
+       "₦5,000",
+       "focus"
+      ],
+      [
+       "row",
+       "Pay from",
+       "₦142,300",
+       "Kepper Wallet",
+       "K"
+      ],
+      [
+       "button",
+       "Pay ₦5,000"
+      ]
+     ]
+    },
+    {
+     "title": "Connected all December",
+     "sub": "Done. It's filed under Bills in your wallet.",
+     "screen": [
+      [
+       "top",
+       ""
+      ],
+      [
+       "check",
+       "Payment successful",
+       "Data · ₦5,000"
+      ],
+      [
+       "row",
+       "Wallet balance",
+       "₦137,300",
+       null,
+       "K"
+      ],
+      [
+       "row",
+       "Category",
+       "Bills",
+       null,
+       "₦"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "file": "2026-12-23-yt-emergency-fund",
+   "variant": "taupe",
+   "frame": "card",
+   "label": "MONEY 101",
+   "hook": "What is an emergency fund? Explained in naira.",
+   "outro": "Plan it on Kepper.",
+   "step_dur": 5.0,
+   "steps": [
+    {
+     "title": "Money for surprises",
+     "sub": "A sick day, a broken phone, a late salary. Not for weekend shopping.",
+     "screen": [
+      [
+       "big",
+       "Monthly needs",
+       "₦150,000"
+      ],
+      [
+       "note",
+       "Example figures. Use your own."
+      ],
+      [
+       "gap",
+       20
+      ],
+      [
+       "bars",
+       [
+        [
+         "Month 1",
+         0.0,
+         "?"
+        ],
+        [
+         "Month 2",
+         0.0,
+         "?"
+        ],
+        [
+         "Month 3",
+         0.0,
+         "?"
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "Aim for 3 months",
+     "sub": "Three months of needs is a good target.",
+     "screen": [
+      [
+       "big",
+       "Target · 3 months",
+       "₦450,000"
+      ],
+      [
+       "note",
+       "Example figures. Use your own."
+      ],
+      [
+       "gap",
+       20
+      ],
+      [
+       "bars",
+       [
+        [
+         "Month 1",
+         1.0,
+         "₦150,000",
+         1
+        ],
+        [
+         "Month 2",
+         1.0,
+         "₦150,000",
+         1
+        ],
+        [
+         "Month 3",
+         1.0,
+         "₦150,000",
+         1
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "Start small",
+     "sub": "₦10,000 a month still counts. Move it on payday.",
+     "screen": [
+      [
+       "big",
+       "Saved so far",
+       "₦30,000"
+      ],
+      [
+       "note",
+       "Example figures. Use your own."
+      ],
+      [
+       "gap",
+       20
+      ],
+      [
+       "bars",
+       [
+        [
+         "Month 1",
+         0.2,
+         "₦30,000",
+         1
+        ],
+        [
+         "Month 2",
+         0.0,
+         "₦0"
+        ],
+        [
+         "Month 3",
+         0.0,
+         "₦0"
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "Only for real emergencies",
+     "sub": "Used it? Refill it first, before the fun money.",
+     "screen": [
+      [
+       "big",
+       "Saved so far",
+       "₦150,000"
+      ],
+      [
+       "note",
+       "One full month covered. Keep going."
+      ],
+      [
+       "gap",
+       20
+      ],
+      [
+       "bars",
+       [
+        [
+         "Month 1",
+         1.0,
+         "₦150,000",
+         1
+        ],
+        [
+         "Month 2",
+         0.0,
+         "₦0"
+        ],
+        [
+         "Month 3",
+         0.0,
+         "₦0"
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "file": "2026-12-24-yt-track-spending",
+   "variant": "cream",
+   "label": "KEPPER WALKTHROUGH",
+   "hook": "Track your December spending as you go.",
+   "outro": "Track it on Kepper.",
+   "steps": [
+    {
+     "title": "Open your wallet",
+     "sub": "Every naira in and out, in one place.",
+     "tap": 1,
+     "screen": [
+      [
+       "top",
+       "Home"
+      ],
+      [
+       "balance",
+       "KEPPER WALLET",
+       "₦96,400.00"
+      ],
+      [
+       "row",
+       "Budgets",
+       "›",
+       "Set limits that fit your pay",
+       "B"
+      ],
+      [
+       "row",
+       "Bills",
+       "›",
+       "Airtime, data, light, TV",
+       "₦"
+      ],
+      [
+       "row",
+       "Insights",
+       "›",
+       "Your month at a glance",
+       "I"
+      ]
+     ]
+    },
+    {
+     "title": "Filter to expenses",
+     "sub": "Switch between income and expenses in one tap.",
+     "tap": 1,
+     "tap_x": 0.83,
+     "screen": [
+      [
+       "top",
+       "Wallet"
+      ],
+      [
+       "seg",
+       [
+        "All",
+        "Income",
+        "Expenses"
+       ],
+       "Expenses"
+      ],
+      [
+       "row",
+       "Rice & oil",
+       "₦38,500",
+       "Food · Dec 22",
+       "F"
+      ],
+      [
+       "row",
+       "Ride to Lekki",
+       "₦12,000",
+       "Transport · Dec 21",
+       "T"
+      ],
+      [
+       "row",
+       "Movie night",
+       "₦25,000",
+       "Fun · Dec 20",
+       "M"
+      ],
+      [
+       "row",
+       "Data bundle",
+       "₦5,000",
+       "Bills · Dec 22",
+       "₦"
+      ]
+     ]
+    },
+    {
+     "title": "Sorted by category",
+     "sub": "See which part of your month costs the most.",
+     "screen": [
+      [
+       "top",
+       "This week"
+      ],
+      [
+       "bars",
+       [
+        [
+         "Food",
+         0.8,
+         "₦38,500",
+         1
+        ],
+        [
+         "Fun",
+         0.52,
+         "₦25,000"
+        ],
+        [
+         "Transport",
+         0.25,
+         "₦12,000"
+        ],
+        [
+         "Bills",
+         0.1,
+         "₦5,000"
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "Know what's left",
+     "sub": "Calm all month. Ready for January.",
+     "screen": [
+      [
+       "top",
+       "December"
+      ],
+      [
+       "big",
+       "Left to spend",
+       "₦41,600"
+      ],
+      [
+       "budget",
+       "Food",
+       "₦38,500",
+       "₦45,000",
+       0.86,
+       "Watch it"
+      ],
+      [
+       "budget",
+       "Fun",
+       "₦25,000",
+       "₦30,000",
+       0.83,
+       "Watch it"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

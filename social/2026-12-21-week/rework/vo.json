@@ -1,0 +1,75 @@
+{
+ "_note": "Voiced in Dare's own cloned voice via the ElevenLabs connector. Rework of Dec 21 week: no Christmas.",
+ "engine": "elevenlabs",
+ "voice": "Dare Gentleman (ElevenLabs voice_id N4RKkUdKAabPknlaRpSm)",
+ "model": "eleven_multilingual_v2",
+ "videos": {
+  "2026-12-21-tip-better-finances": [
+   "Want better finances? Start here.",
+   "One. Know what comes in. Write down every source of income, big or small.",
+   "Two. Track where it goes. Sort your spending into categories, and the leaks show up fast.",
+   "Three. Save first, spend after. Move your savings the day money lands, not what's left over.",
+   "Track it on Kepper. Get started at kepper H.Q. dot com."
+  ],
+  "2026-12-22-tip-business-check": [
+   "Run a business? Here's a ten-minute check before the year ends.",
+   "One. List your top three sellers. Know what actually brings the money in.",
+   "Two. Separate business money from personal money.",
+   "Three. Set next year's target. One clear monthly sales goal to aim for.",
+   "Know your numbers. Get started at kepper H.Q. dot com."
+  ],
+  "2026-12-23-tip-pay-yourself-first": [
+   "Pay yourself first. Here's how.",
+   "One. Pick a percentage. Even ten percent of what comes in is a strong start.",
+   "Two. Move it on payday. Before bills, before fun, before anything else.",
+   "Three. Forget it's there. Out of sight means it stays saved.",
+   "Plan it on Kepper. Get started at kepper H.Q. dot com."
+  ],
+  "2026-12-24-tip-fun-on-a-budget": [
+   "Enjoy December without going broke.",
+   "One. Set a fun budget. Decide how much is for enjoyment, then enjoy it.",
+   "Two. Pick low-cost spots. Beaches, parks, game nights, free events.",
+   "Three. Split costs fairly. Kepper Bill Split keeps the group square.",
+   "Have fun on Kepper. Get started at kepper H.Q. dot com."
+  ],
+  "2026-12-25-tip-be-kind-to-yourself": [
+   "It's been a long year. Be kind to yourself this week.",
+   "One. Rest without guilt. Rest is part of the work, not a reward for it.",
+   "Two. Reach out to one friend. A quick call can make someone's whole week.",
+   "Three. Write down three wins. Small ones count. You did more than you think.",
+   "Take care, from all of us at Kepper. Kepper H.Q. dot com."
+  ],
+  "2026-12-21-yt-split-a-bill": [
+   "Going out as a group? Here's how to split the bill on Kepper.",
+   "Open Bill Split, right from your home screen.",
+   "Enter the total. Friday dinner for four came to forty-eight thousand naira.",
+   "Kepper does the maths. Twelve thousand each. Nobody argues over the calculator.",
+   "Saved. Everyone knows their share before the plates are cleared.",
+   "Split it on Kepper. Get started at kepper H.Q. dot com."
+  ],
+  "2026-12-22-yt-buy-data": [
+   "December streaming eats data. Here's how to top up in a few taps.",
+   "From your Kepper Wallet, tap Bills. Airtime, data, electricity and TV, all in one place.",
+   "Choose data.",
+   "Enter the phone number and the amount. Check the number twice, then pay.",
+   "Done. You're connected all December, and it's filed under bills in your wallet.",
+   "Top up on Kepper. Get started at kepper H.Q. dot com."
+  ],
+  "2026-12-23-yt-emergency-fund": [
+   "What is an emergency fund? Let's explain it in naira.",
+   "It's money for surprises. A sick day, a broken phone, a late salary. Not for weekend shopping.",
+   "Aim for three months of your needs. If your needs are one hundred and fifty thousand a month, that's four hundred and fifty thousand.",
+   "Start small. Ten thousand naira a month still counts. Move it on payday.",
+   "And use it only for real emergencies. If you use it, refill it first, before the fun money.",
+   "Plan it on Kepper. Get started at kepper H.Q. dot com."
+  ],
+  "2026-12-24-yt-track-spending": [
+   "Track your December spending as you go, not in January.",
+   "Open your Kepper Wallet. Every naira in and out, in one place.",
+   "Switch to expenses, and see each spend with its category.",
+   "Everything is sorted by category, so you see which part of your month costs the most.",
+   "And you always know what's left. Calm all month, ready for January.",
+   "Track it on Kepper. Get started at kepper H.Q. dot com."
+  ]
+ }
+}
