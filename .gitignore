@@ -2,3 +2,5 @@ __pycache__/
 
 # generated voiceover clips
 social/*/vo/
+
+social/**/vo/
