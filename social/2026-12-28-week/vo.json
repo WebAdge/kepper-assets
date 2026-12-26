@@ -1,0 +1,75 @@
+{
+  "_note": "One line per scene: hook, each step, outro. Write numbers and the URL the way they should be spoken. Voiced in Dare's own cloned voice via the ElevenLabs connector.",
+  "engine": "elevenlabs",
+  "voice": "Dare Gentleman (ElevenLabs voice_id N4RKkUdKAabPknlaRpSm)",
+  "model": "eleven_multilingual_v2",
+  "videos": {
+    "2026-12-29-yt-weekly-budget": [
+      "January is long. A weekly budget makes it easier.",
+      "Start from your Kepper Wallet, and open Budgets.",
+      "Choose weekly. Small weekly numbers are easier to keep in a long month.",
+      "Now split it by category. Food, transport, data, and a little for fun.",
+      "Check in each week. On track, watch it, or over. And a fresh start every Monday.",
+      "Budget it on Kepper. Get started at kepper H.Q. dot com."
+    ],
+    "2026-12-30-yt-renew-tv": [
+      "Long weekend ahead? Renew your TV plan in a few taps.",
+      "From your Kepper Wallet, tap Bills. Airtime, data, electricity and TV, all in one place.",
+      "Choose TV.",
+      "Enter your smartcard number and the amount. Check it, then pay.",
+      "Done. It's filed under Bills, so your budget stays honest.",
+      "Pay it on Kepper. Get started at kepper H.Q. dot com."
+    ],
+    "2026-12-31-yt-airtime-midnight": [
+      "Top up your airtime before the midnight calls.",
+      "From your Kepper Wallet, tap Bills.",
+      "Choose airtime. Networks get busy close to midnight, so go early.",
+      "Enter the number and the amount. Check the number twice, then pay.",
+      "Ready for the countdown. Call your people at midnight.",
+      "Top up on Kepper. Get started at kepper H.Q. dot com."
+    ],
+    "2027-01-01-yt-sinking-fund": [
+      "Big yearly bills? Meet the sinking fund.",
+      "First, spot the big ones. Rent and school fees. Say, eight hundred and forty thousand naira for the year.",
+      "Divide by twelve. That's seventy thousand naira a month. Smaller, and calmer.",
+      "Move it every payday. Set it aside first, long before the bill is near.",
+      "So when bill day comes, there's no panic. The money is already there.",
+      "Plan it on Kepper. Get started at kepper H.Q. dot com."
+    ],
+    "2026-12-28-tip-december-reset": [
+      "Spent too much in December? Do this now.",
+      "One. Look, don't panic. Check your wallet history. Knowing the number is step one.",
+      "Two. Pause one category. Pick one spend to pause until your next payday.",
+      "Three. Plan to payday. Divide what's left by the weeks until you're paid.",
+      "Reset it on Kepper. Get started at kepper H.Q. dot com."
+    ],
+    "2026-12-29-tip-goals-you-keep": [
+      "Here's how to set money goals you'll actually keep this year.",
+      "One. Make it specific. Not, save more. Say how much, and by when.",
+      "Two. Make it small. A weekly amount you won't miss beats a big promise.",
+      "Three. Check it monthly. Ten minutes each month to see how you're doing.",
+      "Track it on Kepper. Get started at kepper H.Q. dot com."
+    ],
+    "2026-12-30-tip-subscriptions": [
+      "Are subscriptions quietly eating your money?",
+      "One. List every one. TV, streaming, apps, the gym. Write them all down.",
+      "Two. Keep what you use. Haven't used it in a month? Pause it.",
+      "Three. Renew on purpose. Pay for the ones you keep when you choose to, not on autopilot.",
+      "Pay it on Kepper. Get started at kepper H.Q. dot com."
+    ],
+    "2026-12-31-tip-look-back": [
+      "Before the year ends, take five minutes to look back.",
+      "One. Find your calmest month. Which month felt easy? Note what you did differently.",
+      "Two. Name your biggest leak. The category that ran highest gets a limit in January.",
+      "Three. Celebrate one win. Paid a bill on time? Saved a little? It counts.",
+      "Look back on Kepper. Get started at kepper H.Q. dot com."
+    ],
+    "2027-01-01-tip-no-spend-day": [
+      "Happy New Year! Here's a challenge. One no-spend day, every week.",
+      "One. Pick the day. Choose a day you're mostly at home.",
+      "Two. Plan around it. Cook ahead, and buy your data the day before.",
+      "Three. See the difference. At month end, check what those days kept in your wallet.",
+      "Track it on Kepper. Get started at kepper H.Q. dot com."
+    ]
+  }
+}
