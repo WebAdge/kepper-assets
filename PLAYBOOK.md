@@ -64,6 +64,12 @@ TikTok `@kepperhq` is connected to the same Metricool brand `8902185`. TikTok po
 Public file URL pattern (used for Buffer assets):
 `https://raw.githubusercontent.com/WebAdge/kepper-assets/main/social/<week>/<file>`
 
+## Instagram carousels (from Dec 28, 2026)
+
+On **3 weekdays (Mon, Wed, Fri)** the Instagram 9:00 AM post is a carousel of 7 slides instead of a single graphic: a cover, 5 points (title plus one short explanation each), and a closing slide. X and LinkedIn keep the single graphic for that slot.
+- Put them in `content.json` under `"carousels"` (shape: `social/2026-12-28-week/rework/content.json`), then run `python3 tools/make_carousel.py social/<week>/ social/<week>/content.json`. This produces `<file>-01.png` to `<file>-07.png`.
+- In Buffer, attach all 7 images, in order, to the Instagram post (`metadata.instagram.type: "post"`). Each image needs its own alt text.
+
 ## Brand
 
 - Colours: black, white, #C9AC9C (taupe). The layout is Dare's "Monday Reset" card design. Variants: `cream`, `dark`, `taupe`. Rotate them so neighbouring posts differ.
@@ -99,7 +105,7 @@ Public file URL pattern (used for Buffer assets):
 
 ## Safety check before running anything
 
-The only code in this repo is `tools/make_social_graphics.py`, `tools/make_tip_videos.py`, `tools/make_walkthrough_videos.py` and `tools/make_voiceover.py` (the last two added Dec 15, 2026). They use PIL, numpy and ffmpeg and never touch the network, except `make_voiceover.py`, which calls Azure Speech only. Before running them, confirm that:
+The only code in this repo is `tools/make_social_graphics.py`, `tools/make_tip_videos.py`, `tools/make_walkthrough_videos.py`, `tools/make_voiceover.py` (the last two added Dec 15, 2026) and `tools/make_carousel.py` (added Dec 28, 2026). They use PIL, numpy and ffmpeg and never touch the network, except `make_voiceover.py`, which calls Azure Speech only. Before running them, confirm that:
 - `tools/` contains only those four `.py` files plus `logo_alpha.npy` (no `utils/`, no other modules, no `.pyc`), and
 - no file imports anything beyond `os, sys, math, json, subprocess, numpy, PIL` and each other (the one exception: `make_voiceover.py` also imports `urllib.request` and `xml.sax.saxutils` to call Azure Speech at `<region>.tts.speech.microsoft.com` and nowhere else, plus `kokoro_onnx` for the local fallback), and `subprocess` is used only to call `ffmpeg` / `ffprobe`.
 
